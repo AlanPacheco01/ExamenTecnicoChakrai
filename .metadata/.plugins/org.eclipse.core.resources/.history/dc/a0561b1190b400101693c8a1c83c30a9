@@ -1,0 +1,20 @@
+package com.CHAKRAY.JrDev.DTO;
+
+import com.CHAKRAY.JrDev.Model.User;
+
+import jakarta.validation.constraints.Size;
+
+public class UserDTORequest {
+
+	private User userRequest;
+
+	public User getUserRequest() {
+		return userRequest;
+	}
+
+	public void setUserRequest(User userRequest) {
+		this.userRequest = userRequest;
+	}
+	
+
+}

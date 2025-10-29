@@ -1,0 +1,17 @@
+package com.CHAKRAY.JrDev.Repository;
+import java.util.List;
+import java.util.Optional;
+s
+import org.springframework.data.jpa.repository.JpaRepository;
+
+
+import com.CHAKRAY.JrDev.Model.User;
+
+@org.springframework.stereotype.Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+	boolean findByName(String name);
+	Optional <User> findUserByName(String name);
+	boolean findByEmail(String email);
+	Optional<User> findById(Long id);
+    
+}

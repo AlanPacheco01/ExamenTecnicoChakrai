@@ -1,0 +1,21 @@
+package com.CHAKRAY.JrDev.Repository;
+
+import java.time.LocalDate;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.CHAKRAY.JrDev.DTO.UserDTORequest;
+import com.CHAKRAY.JrDev.Model.Address;
+import com.CHAKRAY.JrDev.Model.User;
+
+public interface Repository extends JpaRepository<User, Long> {
+	Optional <User> findByName(String name);
+	Optional <User> findByEmail(String email);
+	Optional <User> findById(Long id);
+	Optional <User> findByTax_Id(String tax_Id);
+	Optional <User> findByPhone(String phone);
+	Optional <User> findByAddress(Address adresses);
+	void save(UserDTORequest userRequest);
+    
+}

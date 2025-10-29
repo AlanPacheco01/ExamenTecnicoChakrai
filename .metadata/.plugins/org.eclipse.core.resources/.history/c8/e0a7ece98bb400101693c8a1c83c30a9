@@ -1,0 +1,10 @@
+package com.CHAKRAY.JrDev.DTO;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class UserDTOResponse {
+	private Long id;
+    private String username;
+    private String email;
+}

@@ -1,0 +1,8 @@
+package com.CHAKRAY.JrDev.Model;
+
+public class WorkAddress {
+int Id;
+String Name;
+String Street;
+String Country_Code;
+}

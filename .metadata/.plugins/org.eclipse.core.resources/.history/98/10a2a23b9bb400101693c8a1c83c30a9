@@ -1,0 +1,136 @@
+package com.CHAKRAY.JrDev.Model;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Size;
+
+// Property Definitions
+
+@Entity
+@Table(name = "Users")
+public class User {
+
+	@jakarta.persistence.Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	public Long Id;
+
+	@Size(min = 3, max = 50)
+	@Column(unique = true, nullable = false)
+	public String Email;
+
+	@jakarta.validation.constraints.Email
+	@Column(unique = true, nullable = false)
+	public String Name;
+
+	@Size(max = 10)
+	@Column(unique = true, nullable = false)
+	public Long Phone;
+
+	@Column(unique = false, nullable = false)
+	public String Password;
+
+	@Column(unique = true, nullable = false)
+	public String Tax_Id;
+
+	@Column(unique = false, nullable = false)
+	public LocalDate CreatedAt;
+
+	@ElementCollection
+	@CollectionTable(
+	        name = "user_addresses", 
+	        joinColumns = @jakarta.persistence.JoinColumn(name = "user_id")
+	    )
+	public List<Address> Adresses;
+
+	// Constructors
+	public User() {
+	}
+
+	public User(long id, String email, String name, long phone, String password, String tax_Id, LocalDate createdAt,
+			List<Address> adresses) {
+		super();
+		this.Id = id;
+		this.Email = email;
+		this.Name = name;
+		this.Phone = phone;
+		this.Password = password;
+		this.Tax_Id = tax_Id;
+		this.CreatedAt = createdAt;
+		this.Adresses = adresses;
+	}
+
+	// Getters & Setters
+
+	public long GetId() {
+		return Id;
+	}
+
+	public void SetId(long id) {
+		this.Id = id;
+	}
+
+	public String GetEmail() {
+		return Email;
+	}
+
+	public void SetEmail(String email) {
+		this.Email = email;
+	}
+
+	public String GetName() {
+		return Name;
+	}
+
+	public void SetName(String name) {
+		this.Name = name;
+	}
+
+	public Long GetPhone() {
+		return Phone;
+	}
+
+	public void SetPhone(long phone) {
+		this.Phone = phone;
+	}
+
+	public String GetPassword() {
+		return Password;
+	}
+
+	public void SetPassword(String password) {
+		this.Password = password;
+	}
+
+	public String GetTaxId() {
+		return Tax_Id;
+	}
+
+	public void SetTaxId(String taxId) {
+		this.Tax_Id = taxId;
+	}
+
+	public LocalDate GetCreatedAt() {
+		return CreatedAt;
+	}
+
+	public void SetCreatedAt(LocalDate today) {
+		this.CreatedAt = today;
+	}
+
+	public List<Address> GetAddresses() {
+		return Adresses;
+	}
+
+	public void SetAdresses(List<Address> addresses) {
+		this.Adresses = addresses;
+	}
+
+}

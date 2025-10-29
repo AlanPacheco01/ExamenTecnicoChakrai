@@ -1,0 +1,14 @@
+package com.CHAKRAY.JrDev.Model;
+
+import java.time.LocalDate;
+
+public class User {
+long Id;
+String Email;
+String Name;
+long Phone;
+String Password;
+String Tax_Id;
+LocalDate CreatedAdd;
+
+}

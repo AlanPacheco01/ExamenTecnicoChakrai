@@ -1,0 +1,15 @@
+AbstractTextEditor.Color.FindScope=185,176,180
+breakpointIndicationColor=0,0,255
+eclipse.preferences.version=1
+filteredSearchResultIndicationColor=237,237,252
+hyperlinkColor=0,102,204
+lineNumberColor=120,120,120
+lineNumberRuler=true
+linked.slave.color=180,215,255
+overrideIndicatorColor=180,207,205
+printMargin=true
+printMarginColor=176,180,185
+spacesForTabs=true
+spellingEnabled=false
+spellingIndicationColor=255,128,64
+wordwrap.enabled=true

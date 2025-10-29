@@ -1,0 +1,87 @@
+package com.CHAKRAY.JrDev.Services;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.CHAKRAY.JrDev.DTO.UserDTORequest;
+import com.CHAKRAY.JrDev.DTO.UserDTOResponse;
+import com.CHAKRAY.JrDev.Model.User;
+import com.CHAKRAY.JrDev.Repository.Repository;
+import com.CHAKRAY.JrDev.Utils.Encriptation;
+
+@Service
+public class UserService {
+
+	@Autowired
+	private static Repository userRepository;
+
+	@Autowired
+	private static Encriptation encrypt;
+
+	public static UserDTOResponse CreateUser(UserDTORequest newUser) throws Exception {
+
+		if (newUser == null) {
+			throw new Exception("Request can´t be null or empty");
+		}
+
+		if (userRepository.findByName(newUser.getUserRequest().GetName()).isPresent()) {
+			throw new Exception("Username already exists");
+		}
+
+		if (userRepository.findByEmail(newUser.getUserRequest().GetEmail()).isPresent()) {
+			throw new Exception("Email is already registered");
+		}
+
+		String EncriptedPass = encrypt.Encrypt(newUser.getUserRequest().Password);
+
+		User user = new User();
+
+		user.SetName(newUser.getUserRequest().Name);
+		user.SetEmail(newUser.getUserRequest().Email);
+		user.SetPhone(newUser.getUserRequest().Phone);
+		user.SetPassword(EncriptedPass);
+		user.SetTaxId(newUser.getUserRequest().Tax_Id);
+		user.SetAdresses(newUser.getUserRequest().Adresses);
+
+		User savedUser = userRepository.save(user);
+
+		UserDTOResponse response = new UserDTOResponse();
+
+		user.SetPassword("*********");
+
+		response.setUserResponse(user);
+
+		return response;
+	}
+
+	public boolean updateUser(Long Id, UserDTORequest userRequest) throws Exception {
+
+		try {
+			Optional<User> existingUser = userRepository.findById(Id);
+
+			userRepository.save(userRequest);
+
+			return true;
+			
+		} catch (Exception exception) {
+			throw new Exception("Unexpected error during user data update", exception);
+		}
+
+	}
+
+	public boolean deleteUser(Long Id) throws Exception {
+		try {
+			 if (!userRepository.existsById(Id)) {
+	                throw new Exception("User not found");
+	            }
+			 userRepository.deleteById(Id);
+			 return true;
+			
+		}catch(Exception exception) {
+			throw new Exception("Unexpected error during user data delete",exception);
+		}
+	}
+
+}
